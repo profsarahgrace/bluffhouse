@@ -25,7 +25,7 @@
   });
 })();
 
-// Phones and tablets: a small "Book now" button that waits at the bottom of the screen
+// Phones and tablets: a small "Inquire" button that waits at the bottom of the screen
 // once you've scrolled past the top of the page, and steps aside when the page's own
 // booking section is in view.
 (function () {
