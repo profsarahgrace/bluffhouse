@@ -123,7 +123,7 @@ h2.sm{font-size:clamp(34px,3.7vw,50px)}
 
 /* Book */
 .book{background:var(--logo-ground);padding:clamp(80px,10vw,130px) 0;text-align:center}
-.book .frog{width:clamp(84px,8vw,112px);margin:0 auto}
+.book .house-sketch{display:block;width:min(440px,78%);height:auto;margin:0 auto;mix-blend-mode:multiply}
 .book h2{margin-top:30px}
 .book .rule{margin:28px auto}
 .book p{max-width:32em;margin:0 auto}
