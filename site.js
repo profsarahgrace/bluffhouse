@@ -27,15 +27,20 @@
 
 // Phones and tablets: a small "Inquire" button that waits at the bottom of the screen
 // once you've scrolled past the top of the page, and steps aside when the page's own
-// booking section is in view.
+// booking section (or the Instagram "Follow along" button) is in view.
 (function () {
   var btn = document.querySelector('.sticky-book');
   if (!btn) return;
   var top = document.querySelector('.hero') || document.querySelector('header.top');
-  var book = document.getElementById('book') || document.querySelector('.g-cta');
+  var asides = [document.getElementById('book') || document.querySelector('.g-cta'), document.querySelector('.insta .btn')]
+    .filter(Boolean);
   if (!('IntersectionObserver' in window) || !top) { btn.classList.add('show'); return; }
-  var pastTop = false, atBook = false;
-  function update() { btn.classList.toggle('show', pastTop && !atBook); }
+  var pastTop = false, inView = new Set();
+  function update() { btn.classList.toggle('show', pastTop && inView.size === 0); }
   new IntersectionObserver(function (e) { pastTop = !e[0].isIntersecting; update(); }).observe(top);
-  if (book) new IntersectionObserver(function (e) { atBook = e[0].isIntersecting; update(); }).observe(book);
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) inView.add(e.target); else inView.delete(e.target); });
+    update();
+  });
+  asides.forEach(function (el) { io.observe(el); });
 })();

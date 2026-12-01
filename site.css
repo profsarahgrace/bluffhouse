@@ -230,3 +230,15 @@ footer .links a{display:block}
   .hero-bar a.go{flex-direction:row;align-items:center;min-width:0;padding:0 34px;border-right:0;background:var(--ridge);color:var(--cream);font-size:12px;letter-spacing:.24em;text-transform:uppercase}
   .hero-bar a.go:hover{background:var(--walnut)}
 }
+
+/* On Instagram: four hand-picked posts before the booking section */
+.insta{background:var(--cream);padding:clamp(70px,9vw,120px) 0;text-align:center}
+.insta .handle{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cognac);margin-bottom:18px}
+.insta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,18px);margin:clamp(36px,5vw,56px) 0}
+.insta-grid a{display:block;overflow:hidden;background:var(--limestone)}
+.insta-grid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .6s ease}
+.insta-grid a:hover img{transform:scale(1.03)}
+.insta .btn{color:var(--ridge)}
+.insta .btn:hover{background:var(--ridge);color:var(--cream)}
+@media (max-width:640px){.insta-grid{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.insta-grid img{transition:none}}
