@@ -254,3 +254,28 @@ footer .links a{display:block}
 .insta .btn:hover{background:var(--ridge);color:var(--cream)}
 @media (max-width:640px){.insta-grid{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.insta-grid img{transition:none}}
+
+/* Our story */
+.story{background:var(--paper);padding:clamp(90px,12vw,160px) 0}
+.story .opener{text-align:center;max-width:720px;margin:0 auto}
+.story .opener .rule{margin:28px auto}
+.story-text{max-width:36em;margin:8px auto 0;font-size:18px;text-wrap:pretty}
+.story-text p+p{margin-top:18px}
+.story-text .sign{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--ridge);margin-top:30px;line-height:1.2}
+.story .bridge{text-align:center;max-width:30em;margin:clamp(80px,10vw,130px) auto 0;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.4vw,30px);line-height:1.3;color:var(--ridge);text-wrap:balance}
+.story .things{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);margin-top:clamp(44px,6vw,72px);align-items:start}
+.story .things figure:nth-child(2){margin-top:clamp(0px,9vw,140px)}
+.story .things img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.story .things figcaption{margin-top:28px;max-width:30em}
+.story .where{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cognac)}
+.story .things h3{font-size:clamp(32px,3.2vw,40px);color:var(--ridge);margin:10px 0 14px}
+.story .things p{font-size:16.5px}
+.story .things p+p{margin-top:12px}
+.story .log{text-align:center;margin-top:clamp(100px,13vw,170px)}
+.story .log .line{font-family:var(--serif);font-weight:300;font-size:clamp(40px,5.4vw,70px);line-height:1.08;color:var(--ridge);text-wrap:balance}
+.story .log .line em{font-style:italic}
+.story .log p:not(.line){max-width:32em;margin:30px auto 0;text-wrap:pretty}
+@media (max-width:760px){
+  .story .things{grid-template-columns:1fr}
+  .story .things figure:nth-child(2){margin-top:0}
+}
