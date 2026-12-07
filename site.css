@@ -267,8 +267,7 @@ footer .links a{display:block}
 .story-text p+p{margin-top:18px}
 .story-text .sign{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--ridge);margin-top:30px;line-height:1.2}
 .story .bridge{text-align:center;max-width:30em;margin:clamp(80px,10vw,130px) auto 0;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.4vw,30px);line-height:1.3;color:var(--ridge);text-wrap:balance}
-.story .things{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);margin-top:clamp(44px,6vw,72px);align-items:start}
-.story .things figure:nth-child(2){margin-top:clamp(0px,9vw,140px)}
+.story .things{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);max-width:1040px;margin:clamp(44px,6vw,72px) auto 0;align-items:start}
 .story .things img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .story .things figcaption{margin-top:28px;max-width:30em}
 .story .where{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cognac)}
@@ -283,6 +282,5 @@ footer .links a{display:block}
   .story-body{grid-template-columns:1fr}
   .snapshot{max-width:480px}
   .story .things{grid-template-columns:1fr}
-  .story .things figure:nth-child(2){margin-top:0}
 }
 .story-page .opener h1{font-size:clamp(46px,6vw,80px);color:var(--ridge)}
