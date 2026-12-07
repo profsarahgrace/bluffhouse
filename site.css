@@ -259,7 +259,11 @@ footer .links a{display:block}
 .story{background:var(--paper);padding:clamp(90px,12vw,160px) 0}
 .story .opener{text-align:center;max-width:720px;margin:0 auto}
 .story .opener .rule{margin:28px auto}
-.story-text{max-width:36em;margin:8px auto 0;font-size:18px;text-wrap:pretty}
+.story-body{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,6vw,90px);align-items:start;max-width:1040px;margin:12px auto 0}
+.snapshot{margin-top:8px}
+.snapshot img{width:100%;aspect-ratio:1206/1198;object-fit:cover}
+.snapshot figcaption{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:19px;color:#6b6358}
+.story-text{font-size:18px;text-wrap:pretty}
 .story-text p+p{margin-top:18px}
 .story-text .sign{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--ridge);margin-top:30px;line-height:1.2}
 .story .bridge{text-align:center;max-width:30em;margin:clamp(80px,10vw,130px) auto 0;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.4vw,30px);line-height:1.3;color:var(--ridge);text-wrap:balance}
@@ -276,6 +280,8 @@ footer .links a{display:block}
 .story .log .line em{font-style:italic}
 .story .log p:not(.line){max-width:32em;margin:30px auto 0;text-wrap:pretty}
 @media (max-width:760px){
+  .story-body{grid-template-columns:1fr}
+  .snapshot{max-width:480px}
   .story .things{grid-template-columns:1fr}
   .story .things figure:nth-child(2){margin-top:0}
 }
