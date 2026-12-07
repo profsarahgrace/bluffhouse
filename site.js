@@ -44,3 +44,24 @@
   });
   asides.forEach(function (el) { io.observe(el); });
 })();
+
+// Home page on phones: the header links sit behind a three-line menu button.
+// Without JavaScript the links simply show, stacked, in the header.
+(function () {
+  var header = document.querySelector('header.top.home');
+  var btn = header && header.querySelector('.menu-toggle');
+  var nav = header && header.querySelector('nav');
+  if (!btn || !nav) return;
+  header.classList.add('has-menu');
+  function set(open) {
+    header.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+  }
+  btn.addEventListener('click', function () { set(!header.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', function (e) { if (!header.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && header.classList.contains('open')) { set(false); btn.focus(); }
+  });
+})();

@@ -39,6 +39,7 @@ nav .btn:hover{background:var(--cream);color:var(--walnut)}
 .top.solid{position:relative;color:var(--ridge);background:var(--cream);border-bottom:1px solid var(--rule)}
 .top.solid nav .btn:hover{background:var(--ridge);color:var(--cream)}
 nav a.on{border-bottom:1px solid currentColor;padding-bottom:3px}
+.menu-toggle{display:none}
 
 /* Hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:var(--cream);background:#6d7d8f url(img/canyon.jpg) center 62%/cover no-repeat}
@@ -157,6 +158,22 @@ footer .meta{text-align:right;line-height:1.9}
   body{font-size:16.5px}
   .wrap{padding:0 22px}
   nav a:not(.btn){display:none}
+  /* Home page: the hero and the sticky button already say Inquire, so the header points to the other pages */
+  .top.home nav{flex-direction:column;align-items:flex-end;gap:4px}
+  .top.home nav a{display:block;padding:5px 0}
+  .top.home nav .btn,.top.home nav a[href*="instagram"]{display:none}
+  /* With JavaScript, those links fold into a three-line menu button */
+  .top.home.has-menu .wrap{position:relative}
+  .top.home.has-menu .menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;margin-right:-10px;padding:10px;background:none;border:0;color:inherit;cursor:pointer}
+  .menu-toggle span{display:block;width:24px;height:1.5px;background:currentColor;box-shadow:0 1px 8px rgba(34,27,21,.45);transition:transform .25s,opacity .2s}
+  .top.home.open .menu-toggle span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .top.home.open .menu-toggle span:nth-child(2){opacity:0}
+  .top.home.open .menu-toggle span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .top.home.has-menu nav{display:none;position:absolute;top:calc(100% - 16px);right:22px;min-width:210px;padding:6px 24px;flex-direction:column;align-items:stretch;gap:0;background:var(--cream);color:var(--ridge);box-shadow:0 18px 40px rgba(20,16,12,.25)}
+  .top.home.has-menu.open nav{display:flex}
+  .top.home.has-menu nav a{display:block;padding:15px 0;font-size:12px;text-shadow:none;border-bottom:1px solid var(--rule)}
+  .top.home.has-menu nav a[href*="instagram"]{display:block;border-bottom:0}
+  .top.home.has-menu nav a.btn{display:none}
   .mark b{font-size:21px}
     .inside dl div{grid-template-columns:1fr;gap:4px}
   .hero{background-position:62% 62%}
