@@ -32,12 +32,17 @@
 .g-head p{margin-top:22px}
 
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
-.chips button{font:300 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;background:none;border:1px solid var(--limestone);color:var(--ink);padding:11px 16px;cursor:pointer}
-.chips button[aria-pressed="true"]{background:var(--ridge);border-color:var(--ridge);color:var(--cream)}
+.chips a{font:300 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--limestone);color:var(--ink);padding:11px 16px;text-decoration:none}
+.chips a:hover{background:var(--ridge);border-color:var(--ridge);color:var(--cream)}
 
-.grid-g{columns:3 320px;column-gap:clamp(14px,1.8vw,24px);padding-bottom:clamp(80px,10vw,130px)}
+.g-group{scroll-margin-top:24px}
+.g-group h2{font-size:clamp(32px,3.4vw,44px);border-top:1px solid var(--limestone);padding-top:28px;margin-bottom:clamp(22px,2.6vw,32px)}
+.g-group.two .grid-g{columns:2 320px}
+.g-group+.g-group{margin-top:clamp(40px,5vw,64px)}
+.g-group:last-child .grid-g{padding-bottom:clamp(80px,10vw,130px)}
+
+.grid-g{columns:3 320px;column-gap:clamp(14px,1.8vw,24px)}
 .grid-g figure{break-inside:avoid;margin-bottom:clamp(14px,1.8vw,24px)}
-.grid-g figure[hidden]{display:none}
 .grid-g button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .grid-g img{width:100%;transition:opacity .25s}
 .grid-g button:hover img{opacity:.9}
@@ -81,51 +86,62 @@
     <span class="label">The house</span>
     <h1>A look <em>around.</em></h1>
     <p class="lede">The house and the ridge it sits on.</p>
-    <div class="chips" role="group" aria-label="Filter photos">
-      <button type="button" data-f="all" aria-pressed="true">All</button>
-      <button type="button" data-f="inside" aria-pressed="false">Inside</button>
-      <button type="button" data-f="out" aria-pressed="false">Outside</button>
-      <button type="button" data-f="view" aria-pressed="false">The view</button>
+    <div class="chips">
+      <a href="#view">The view</a>
+      <a href="#outside">Outside</a>
+      <a href="#inside">Inside</a>
     </div>
   </div>
 </section>
 
-<section class="wrap">
+<section class="wrap" id="grid">
   <!--
     ADDING PHOTOS
     1. Put the photo in the img folder (about 2000px wide is plenty).
-    2. Copy one <figure> line below and change three things:
-       data-cat  -> view, inside, or out (which filter it shows under)
+    2. Copy one <figure> line into the group it belongs in (The view, Outside, or Inside) and change:
        src / alt -> the file name, and a short description of what's in the photo
        figcaption -> the caption guests see (optional; delete the tag if you don't want one)
     Photos show in the order they're listed.
   -->
-  <div class="grid-g" id="grid">
-    <figure data-cat="out"><button type="button"><img src="img/house-front.jpg" alt="The front of the house, dark blue siding with cedar trim, lit by low sun on the gravel drive" width="2000" height="1333" loading="lazy"></button><figcaption>The house in the last light.</figcaption></figure>
-    <figure data-cat="view"><button type="button"><img src="img/canyon.jpg" alt="The canyon from the ridge in late October, hardwoods turning red and gold" width="2048" height="1536" loading="lazy"></button><figcaption>The view from the ridge, late October.</figcaption></figure>
-    <figure data-cat="out"><button type="button"><img src="img/deck-table-dusk.jpg" alt="The table on the lower deck at sunset, six chairs on a patterned rug, the canyon beyond the cable rail" width="2000" height="1333" loading="lazy"></button><figcaption>Supper on the deck.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/dining-view.jpg" alt="The round marble table by the sliding door, with a high chair pulled up and the canyon past the deck" width="2000" height="1333" loading="lazy"></button><figcaption>Breakfast by the window.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/living-room.jpg" alt="The living room: a dark velvet sofa, two cognac leather chairs, a round wood table, and a red horse painting over the fireplace" width="2000" height="1333" loading="lazy"></button><figcaption>The living room, with a gas fire.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/record-nook-detail.jpg" alt="The record nook: a boucle chaise with a cognac pillow, a turntable on a black cabinet, and the small brass frog playing a flute" width="2000" height="1333" loading="lazy"></button><figcaption>The record nook.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/king-bedroom.jpg" alt="A king bedroom with white linens, a leather headboard, brass sconces, and a leather bench at the foot of the bed" width="2000" height="1149" loading="lazy"></button><figcaption>The sunset view king, with its own bath.</figcaption></figure>
-    <figure data-cat="view"><button type="button"><img src="img/canyon-dusk.jpg" alt="The canyon from the ridge at dusk, the far ridges lit gold" width="2000" height="1333" loading="lazy"></button><figcaption>The canyon at dusk.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/kitchen-window.jpg" alt="The kitchen sink window, looking out through fall leaves to the canyon" width="2000" height="1333" loading="lazy"></button><figcaption>The view from the sink.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/daybed.jpg" alt="A leather daybed under an old painting of bison, beside the sliding door to the deck" width="1333" height="2000" loading="lazy"></button><figcaption>The daybed by the deck door.</figcaption></figure>
-    <figure data-cat="out"><button type="button"><img src="img/deck-adirondacks.jpg" alt="Two Adirondack chairs on the upper deck, looking out over the canyon" width="2000" height="1333" loading="lazy"></button><figcaption>The upper deck, off the canyon view king.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/bunk-room.jpg" alt="The bunk room upstairs: a twin over a double, with a green rug and a tall window" width="2000" height="979" loading="lazy"></button><figcaption>The bunk room, twin over double.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/bath-vanity.jpg" alt="The double vanity in a warm ochre bathroom, with globe lights and round black mirrors" width="1600" height="2000" loading="lazy"></button><figcaption>The bath.</figcaption></figure>
-    <figure data-cat="view"><button type="button"><img src="img/view-ridge.jpg" alt="A wooded ridge across the canyon catching the evening sun, framed by two oaks" width="2000" height="1333" loading="lazy"></button><figcaption>The ridge across the way.</figcaption></figure>
-    <figure data-cat="out"><button type="button"><img src="img/house-side.jpg" alt="The house from the side in late sun, with the deck and the hills beyond" width="2000" height="1333" loading="lazy"></button><figcaption>Up on the ridge.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/dining-nook.jpg" alt="The round marble table, banquette, and woven-seat chairs, with the canyon through the door" width="2000" height="1333" loading="lazy"></button><figcaption>The table, with a view.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/hall-light.jpg" alt="Late sun through sheer curtains at the deck door, a daybed to one side" width="2000" height="1333" loading="lazy"></button><figcaption>Afternoon light at the deck door.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/great-room-evening.jpg" alt="The kitchen and living area in shadow, both sliding doors opening onto the canyon in late afternoon light" width="2000" height="1333" loading="lazy"></button><figcaption>Late afternoon, looking out.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/kitchen.jpg" alt="The kitchen: a marble-topped island, oak cabinets, black pendants, and a Moccamaster by the sink" width="2000" height="1333" loading="lazy"></button><figcaption>The kitchen.</figcaption></figure>
-    <figure data-cat="view"><button type="button"><img src="img/view-panorama.jpg" alt="A wide panorama of the canyon in fall from beside the house, the sun low over the ridges" width="2400" height="934" loading="lazy"></button><figcaption>The whole canyon, from the yard.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/console.jpg" alt="The welcome console: a rounded wood table with the burl Field Box, a brass vase, and a framed botanical print" width="1333" height="2000" loading="lazy"></button><figcaption>The welcome console, with the Field Box, the Visitor Log, and a letter waiting for you.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/credenza.jpg" alt="The bar nook: a leather-front cabinet with a brass candlestick and a glass bowl under a small landscape painting" width="1383" height="2000" loading="lazy"></button><figcaption>The bar nook, for later in the day.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/king-bedroom-deck.jpg" alt="A sunny king bedroom with brass sconces and a sliding door to the deck" width="2200" height="1064" loading="lazy"></button><figcaption>The canyon view king opens onto the upper deck.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/mirror.jpg" alt="An arched mirror reflecting the king bed, beside an oak dresser" width="1333" height="2000" loading="lazy"></button><figcaption>Room to unpack.</figcaption></figure>
-    <figure data-cat="inside"><button type="button"><img src="img/powder-bath.jpg" alt="The powder room vanity in warm orange with a woven vase of dried stems" width="1333" height="2000" loading="lazy"></button><figcaption>The powder room.</figcaption></figure>
+  <div class="g-group two" id="view">
+    <h2>The view</h2>
+    <div class="grid-g">
+      <figure><button type="button"><img src="img/canyon.jpg" alt="The canyon from the ridge in late October, hardwoods turning red and gold" width="2048" height="1536" loading="lazy"></button><figcaption>The view from the ridge, late October.</figcaption></figure>
+      <figure><button type="button"><img src="img/canyon-dusk.jpg" alt="The canyon from the ridge at dusk, the far ridges lit gold" width="2000" height="1333" loading="lazy"></button><figcaption>The canyon at dusk.</figcaption></figure>
+      <figure><button type="button"><img src="img/view-ridge.jpg" alt="A wooded ridge across the canyon catching the evening sun, framed by two oaks" width="2000" height="1333" loading="lazy"></button><figcaption>The ridge across the way.</figcaption></figure>
+      <figure><button type="button"><img src="img/view-panorama.jpg" alt="A wide panorama of the canyon in fall from beside the house, the sun low over the ridges" width="2400" height="934" loading="lazy"></button><figcaption>The whole canyon, from the yard.</figcaption></figure>
+    </div>
+  </div>
+  <div class="g-group two" id="outside">
+    <h2>Outside</h2>
+    <div class="grid-g">
+      <figure><button type="button"><img src="img/house-front.jpg" alt="The front of the house, dark blue siding with cedar trim, lit by low sun on the gravel drive" width="2000" height="1333" loading="lazy"></button><figcaption>The house in the last light.</figcaption></figure>
+      <figure><button type="button"><img src="img/house-side.jpg" alt="The house from the side in late sun, with the deck and the hills beyond" width="2000" height="1333" loading="lazy"></button><figcaption>Up on the ridge.</figcaption></figure>
+      <figure><button type="button"><img src="img/deck-table-dusk.jpg" alt="The table on the lower deck at sunset, six chairs on a patterned rug, the canyon beyond the cable rail" width="2000" height="1333" loading="lazy"></button><figcaption>Supper on the deck.</figcaption></figure>
+      <figure><button type="button"><img src="img/deck-adirondacks.jpg" alt="Two Adirondack chairs on the upper deck, looking out over the canyon" width="2000" height="1333" loading="lazy"></button><figcaption>The upper deck, off the canyon view king.</figcaption></figure>
+    </div>
+  </div>
+  <div class="g-group" id="inside">
+    <h2>Inside</h2>
+    <div class="grid-g">
+      <figure><button type="button"><img src="img/dining-view.jpg" alt="The round marble table by the sliding door, with a high chair pulled up and the canyon past the deck" width="2000" height="1333" loading="lazy"></button><figcaption>Breakfast by the window.</figcaption></figure>
+      <figure><button type="button"><img src="img/living-room.jpg" alt="The living room: a dark velvet sofa, two cognac leather chairs, a round wood table, and a red horse painting over the fireplace" width="2000" height="1333" loading="lazy"></button><figcaption>The living room, with a gas fire.</figcaption></figure>
+      <figure><button type="button"><img src="img/record-nook-detail.jpg" alt="The record nook: a boucle chaise with a cognac pillow, a turntable on a black cabinet, and the small brass frog playing a flute" width="2000" height="1333" loading="lazy"></button><figcaption>The record nook.</figcaption></figure>
+      <figure><button type="button"><img src="img/king-bedroom.jpg" alt="A king bedroom with white linens, a leather headboard, brass sconces, and a leather bench at the foot of the bed" width="2000" height="1149" loading="lazy"></button><figcaption>The sunset view king, with its own bath.</figcaption></figure>
+      <figure><button type="button"><img src="img/kitchen-window.jpg" alt="The kitchen sink window, looking out through fall leaves to the canyon" width="2000" height="1333" loading="lazy"></button><figcaption>The view from the sink.</figcaption></figure>
+      <figure><button type="button"><img src="img/daybed.jpg" alt="A leather daybed under an old painting of bison, beside the sliding door to the deck" width="1333" height="2000" loading="lazy"></button><figcaption>The daybed by the deck door.</figcaption></figure>
+      <figure><button type="button"><img src="img/bunk-room.jpg" alt="The bunk room upstairs: a twin over a double, with a green rug and a tall window" width="2000" height="979" loading="lazy"></button><figcaption>The bunk room, twin over double.</figcaption></figure>
+      <figure><button type="button"><img src="img/bath-vanity.jpg" alt="The double vanity in a warm ochre bathroom, with globe lights and round black mirrors" width="1600" height="2000" loading="lazy"></button><figcaption>The bath.</figcaption></figure>
+      <figure><button type="button"><img src="img/dining-nook.jpg" alt="The round marble table, banquette, and woven-seat chairs, with the canyon through the door" width="2000" height="1333" loading="lazy"></button><figcaption>The table, with a view.</figcaption></figure>
+      <figure><button type="button"><img src="img/hall-light.jpg" alt="Late sun through sheer curtains at the deck door, a daybed to one side" width="2000" height="1333" loading="lazy"></button><figcaption>Afternoon light at the deck door.</figcaption></figure>
+      <figure><button type="button"><img src="img/great-room-evening.jpg" alt="The kitchen and living area in shadow, both sliding doors opening onto the canyon in late afternoon light" width="2000" height="1333" loading="lazy"></button><figcaption>Late afternoon, looking out.</figcaption></figure>
+      <figure><button type="button"><img src="img/kitchen.jpg" alt="The kitchen: a marble-topped island, oak cabinets, black pendants, and a Moccamaster by the sink" width="2000" height="1333" loading="lazy"></button><figcaption>The kitchen.</figcaption></figure>
+      <figure><button type="button"><img src="img/console.jpg" alt="The welcome console: a rounded wood table with the burl Field Box, a brass vase, and a framed botanical print" width="1333" height="2000" loading="lazy"></button><figcaption>The welcome console, with the Field Box, the Visitor Log, and a letter waiting for you.</figcaption></figure>
+      <figure><button type="button"><img src="img/credenza.jpg" alt="The bar nook: a leather-front cabinet with a brass candlestick and a glass bowl under a small landscape painting" width="1383" height="2000" loading="lazy"></button><figcaption>The bar nook, for later in the day.</figcaption></figure>
+      <figure><button type="button"><img src="img/king-bedroom-deck.jpg" alt="A sunny king bedroom with brass sconces and a sliding door to the deck" width="2200" height="1064" loading="lazy"></button><figcaption>The canyon view king opens onto the upper deck.</figcaption></figure>
+      <figure><button type="button"><img src="img/mirror.jpg" alt="An arched mirror reflecting the king bed, beside an oak dresser" width="1333" height="2000" loading="lazy"></button><figcaption>Room to unpack.</figcaption></figure>
+      <figure><button type="button"><img src="img/powder-bath.jpg" alt="The powder room vanity in warm orange with a woven vase of dried stems" width="1333" height="2000" loading="lazy"></button><figcaption>The powder room.</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -148,9 +164,7 @@
         <figcaption>
           <span class="where">By the turntable</span>
           <h3>The frog</h3>
-          <p>Sarah found him at Aunt Bill's Vintage in Fayetteville, on one of many trips to antique and vintage markets while we furnished the house. He wears a tuxedo, sits on a stump, and plays a flute.</p>
-          <p>He's dressed for a nice evening and sitting out in the woods anyway. Polished and a little rugged, a gentleman who's still just a frog. That's the whole idea of the house, so he became its face.</p>
-          <p>Now he keeps watch over the Arkansas records by the turntable: Johnny Cash, Glen Campbell, Charlie Rich, Al Green. He's in no hurry, and we hope the same for you.</p>
+          <p>Sarah found him at Aunt Bill's Vintage in Fayetteville: a brass frog in a tuxedo, sitting on a stump and playing a flute. Polished and a little rugged, he's the whole idea of the house, so he became its face. He keeps watch over the records by the turntable, in no hurry, and we hope the same for you.</p>
         </figcaption>
       </figure>
     </div>
@@ -195,7 +209,7 @@
 
 <script>
 (function(){
-  var figs=[].slice.call(document.querySelectorAll('#grid figure'));
+  var figs=[].slice.call(document.querySelectorAll('#grid .grid-g figure'));
   var lb=document.getElementById('lb'), img=lb.querySelector('img'), cap=lb.querySelector('p'), cur=0, last=null;
   function visible(){return figs.filter(function(f){return !f.hidden})}
   function show(i){
@@ -215,12 +229,6 @@
     if(!lb.classList.contains('open')) return;
     if(e.key==='Escape') close(); else if(e.key==='ArrowLeft') show(cur-1); else if(e.key==='ArrowRight') show(cur+1);
   });
-  var chips=[].slice.call(document.querySelectorAll('.chips button'));
-  chips.forEach(function(b){b.addEventListener('click',function(){
-    var f=b.getAttribute('data-f');
-    chips.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    figs.forEach(function(fig){fig.hidden=!(f==='all'||fig.getAttribute('data-cat')===f)});
-  })});
 })();
 </script>
 <a class="sticky-book" href="index.html#book">Inquire</a>
