@@ -45,10 +45,10 @@
   asides.forEach(function (el) { io.observe(el); });
 })();
 
-// Home page on phones: the header links sit behind a three-line menu button.
+// Phones: the header links sit behind a three-line menu button, on every page.
 // Without JavaScript the links simply show, stacked, in the header.
 (function () {
-  var header = document.querySelector('header.top.home');
+  var header = document.querySelector('header.top');
   var btn = header && header.querySelector('.menu-toggle');
   var nav = header && header.querySelector('nav');
   if (!btn || !nav) return;
